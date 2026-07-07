@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0.42
+    container_name: project-for-term-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Ab123456}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-project_for_term}
+      MYSQL_USER: ${MYSQL_USER:-term_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-TermUser@123}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:
+

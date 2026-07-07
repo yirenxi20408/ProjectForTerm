@@ -1,0 +1,10 @@
+.tools/
+.env
+node_modules/
+target/
+dist/
+.idea/
+.vscode/
+*.log
+mysql-data/
+
